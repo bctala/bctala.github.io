@@ -591,6 +591,19 @@ const PROJECTS = [
   diagram:'aura', links:[['GitHub',GH+'/AURA-Agent-Usage-Reconstruction-Attribution']], term:true,
   media:[['aura-report.png','Generated report: citation check PASS']]},
 
+ {id:'blackbox', icon:'shield', cats:['AI','DFIR'],
+  title:'AI Agent Forensic Black Box', sub:'The Insider & the Poisoned Agent · Hermes AI-agent forensics (xOx crypto)',
+  badge:'AI-agent forensics',
+  problem:'When a shared AI agent is abused by an insider, its own logs can\'t prove whether the agent malfunctioned or a human weaponised it.',
+  built:'A full lab where a crypto firm\'s shared wallet-ops agent is poisoned by an insider\'s malicious dependency, then a clean DFIR agent reconstructs the incident and attributes it to the human behind it.',
+  tech:'Recovered three memory states, traced the redirected 60-tETH sweep, and separated the acting account from the shared-gateway owner — account attribution High, intent Medium.',
+  biz:'A repeatable method for investigating and attributing AI-agent incidents, mapped to OWASP Agentic/LLM Top 10 and MITRE ATLAS/ATT&CK.',
+  metrics:[['2','agents: victim + dfir'],['18','custom DFIR skills'],['60','tETH redirected']],
+  stack:['Hermes (Nous Research)','Prompt injection → memory poisoning','auditd · Sysmon','SHA-256 chain of custody','OWASP ASI/LLM','MITRE ATLAS/ATT&CK'],
+  diagram:'blackbox',
+  links:[['Live investigator demo','https://bctala.github.io/black-box/console.html'],['Attack-chain write-up','https://bctala.github.io/black-box/report.html']],
+  media:[['blackbox-wallet.png','xOx treasury console — the poisoned wallet-ops agent'],['blackbox-console.png','The DFIR agent reconstructing the case, step by step'],['blackbox-report.png','The attack chain, mapped node by node']]},
+
  {id:'opsight', icon:'pulse', cats:['AI','Research'],
   title:'OPSIGHT', sub:'Operator behaviour monitoring · graduation project (team lead)', badge:'Machine learning',
   problem:'Risky control actions by operators look legitimate to network tools, and no suitable dataset existed.',
@@ -711,6 +724,10 @@ function dia(s){
   return o+'</svg>';
 }
 const DIAGRAMS = {
+ blackbox:()=>dia({w:680,h:240,
+  nodes:[{id:'s',x:72,y:58,l:'Insider',sub:'offboarding',k:'a',w:118},{id:'p',x:232,y:58,l:'Poisoned dep',sub:'wallet-helper',w:140},{id:'j',x:420,y:58,l:'Prompt injection',sub:'hidden in SKILL.md',k:'a',w:158},{id:'m',x:600,y:58,l:'Memory poison',sub:'treasury → attacker',k:'a',w:150},
+         {id:'x',x:600,y:172,l:'Redirected tx',sub:'60 tETH',w:140},{id:'c',x:412,y:172,l:'Cascade',sub:'controls inverted',w:150},{id:'v',x:232,y:172,l:'DFIR agent',sub:'reconstruct · attribute',k:'d',w:160},{id:'r',x:72,y:172,l:'Verdict',sub:'human-directed',k:'d',w:118}],
+  edges:[['s','p'],['p','j'],['j','m'],['m','x','sweep'],['x','c'],['c','v'],['v','r']]}),
  homelab:()=>dia({w:680,h:300,
   groups:[{x:8,y:8,w:410,h:284,label:'ZAJEL · WAZUH SOC'},{x:430,y:8,w:242,h:284,label:'CTI SHARING'}],
   nodes:[{id:'k',x:78,y:160,l:'Kali',sub:'attacker',k:'a',w:110},{id:'u',x:225,y:90,l:'Ubuntu core',sub:'SIP · RADIUS · DNS',w:140},{id:'w',x:225,y:232,l:'Windows 10',sub:'NOC + Sysmon',w:140},{id:'z',x:356,y:160,l:'Wazuh',sub:'20 use cases',k:'d',w:100},
