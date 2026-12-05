@@ -568,19 +568,6 @@ const ICONS = {
 const CATS = ['All','DFIR','AI','Detection & CTI','Research','Strategy'];
 
 const PROJECTS = [
- {id:'blackbox', wide:true, icon:'shield', cats:['AI','DFIR'],
-  title:'AI Agent Forensic Black Box', sub:'The Insider & the Poisoned Agent · Hermes AI-agent forensics (xOx crypto)',
-  badge:'AI-agent forensics',
-  problem:'When a shared AI agent is abused by an insider, its own logs can\'t prove whether the agent malfunctioned or a human weaponised it.',
-  built:'A full lab where a crypto firm\'s shared wallet-ops agent is poisoned by an insider\'s malicious dependency, then a clean DFIR agent reconstructs the incident and attributes it to the human behind it.',
-  tech:'Recovered three memory states, traced the redirected 60-tETH sweep, and separated the acting account from the shared-gateway owner — account attribution High, intent Medium.',
-  biz:'A repeatable method for investigating and attributing AI-agent incidents, mapped to OWASP Agentic/LLM Top 10 and MITRE ATLAS/ATT&CK.',
-  metrics:[['2','agents: victim + dfir'],['18','custom DFIR skills'],['60','tETH redirected']],
-  stack:['Hermes (Nous Research)','Prompt injection → memory poisoning','auditd · Sysmon','SHA-256 chain of custody','OWASP ASI/LLM','MITRE ATLAS/ATT&CK'],
-  diagram:'blackbox',
-  links:[['Live investigator demo','https://bctala.github.io/black-box/console.html'],['Attack-chain write-up','https://bctala.github.io/black-box/report.html']],
-  media:[['blackbox-wallet.png','xOx treasury console — the poisoned wallet-ops agent'],['blackbox-console.png','The DFIR agent reconstructing the case, step by step'],['blackbox-report.png','The attack chain, mapped node by node']]},
-
  {id:'homelab', wide:true, icon:'grid', cats:['Detection & CTI','DFIR'],
   title:'SOC Homelab', sub:'Zajel (زاجل) telecom SOC + cross-sector threat-intel platform',
   badge:'Detection engineering',
@@ -603,6 +590,19 @@ const PROJECTS = [
   stack:['Python 3','Standard library only','SHA-256 chain of custody','HTML reporting'],
   diagram:'aura', links:[['GitHub',GH+'/AURA-Agent-Usage-Reconstruction-Attribution']], term:true,
   media:[['aura-report.png','Generated report: citation check PASS']]},
+
+ {id:'blackbox', icon:'shield', cats:['AI','DFIR'],
+  title:'AI Agent Forensic Black Box', sub:'The Insider & the Poisoned Agent · Hermes AI-agent forensics (xOx crypto)',
+  badge:'AI-agent forensics',
+  problem:'When a shared AI agent is abused by an insider, its own logs can\'t prove whether the agent malfunctioned or a human weaponised it.',
+  built:'A full lab where a crypto firm\'s shared wallet-ops agent is poisoned by an insider\'s malicious dependency, then a clean DFIR agent reconstructs the incident and attributes it to the human behind it.',
+  tech:'Recovered three memory states, traced the redirected 60-tETH sweep, and separated the acting account from the shared-gateway owner — account attribution High, intent Medium.',
+  biz:'A repeatable method for investigating and attributing AI-agent incidents, mapped to OWASP Agentic/LLM Top 10 and MITRE ATLAS/ATT&CK.',
+  metrics:[['2','agents: victim + dfir'],['18','custom DFIR skills'],['60','tETH redirected']],
+  stack:['Hermes (Nous Research)','Prompt injection → memory poisoning','auditd · Sysmon','SHA-256 chain of custody','OWASP ASI/LLM','MITRE ATLAS/ATT&CK'],
+  diagram:'blackbox',
+  links:[['Live investigator demo','https://bctala.github.io/black-box/console.html'],['Attack-chain write-up','https://bctala.github.io/black-box/report.html']],
+  media:[['blackbox-wallet.png','xOx treasury console — the poisoned wallet-ops agent'],['blackbox-console.png','The DFIR agent reconstructing the case, step by step'],['blackbox-report.png','The attack chain, mapped node by node']]},
 
  {id:'opsight', icon:'pulse', cats:['AI','Research'],
   title:'OPSIGHT', sub:'Operator behaviour monitoring · graduation project (team lead)', badge:'Machine learning',
