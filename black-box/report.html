@@ -71,6 +71,12 @@
     </div>
   </div>
 
+  <h2>What the Black Box is</h2>
+  <div class="howto" style="margin-top:0">
+    <p style="margin:0 0 10px"><b style="color:var(--limeSoft)">The AI Agent Forensic Black Box is a digital-forensics capability for investigating AI agents.</b> When an autonomous agent does something harmful — moves money, leaks data, takes an unsafe action — it works from a <b>read-only</b> copy of the agent's own memory, skills, logs and tool calls to reconstruct exactly what the agent did, where its instructions came from, and whether a human directed it.</p>
+    <p style="margin:0"><b style="color:var(--limeSoft)">Its purpose is general, not crypto-specific.</b> The same method applies to AI agents in <b>any sector</b> — finance, healthcare, customer support, DevOps, SOC automation and beyond. The crypto wallet-ops incident in this report is <b>one worked example</b> of that wider picture, chosen because it shows the full attack-and-investigation chain end to end. The reusable investigator agent — not this single scenario — is the product.</p>
+  </div>
+
   <div class="howto">
     <b>How to use this report.</b> The scenario is broken into numbered <b>nodes</b>. Each node is one slide: it has a ready-made <b>graph</b> (screenshot it straight into the deck), a short explanation, the supporting evidence, and a one-line <b>slide hint</b> for the speaker. The master graph below is the opening slide; nodes 1–7 are the attack, 8–10 are the investigation and verdict. All names, wallets and figures are fictional / testnet / canary.
   </div>
@@ -335,6 +341,12 @@ flowchart LR
 
     <h3 style="margin:22px 0 6px;font-size:16px">Limitations to state honestly</h3>
     <p style="font-size:13px">Mock ledger / testnet; canary addresses throughout. The HR email and <span class="mono">/srv/dist</span> were staged by the lab author and appear in journald; the <span class="mono">.eml</span> was backdated, so authenticity isn't independently established — hence account attribution High, personal intent Medium. Windows logon (4624) and Sysmon source-port data corroborate the SSH sessions.</p>
+  </div>
+
+  <h2>Roadmap · where this goes next</h2>
+  <div class="howto" style="margin-top:0">
+    <p style="margin:0 0 10px">This release proves the method on one attack chain. The work in progress is to <b style="color:var(--limeSoft)">expand the investigator's skill library to cover the full OWASP Agentic (ASI) and LLM Top 10 and the complete MITRE ATLAS matrix</b> — so that whatever an AI agent is abused to do, in whatever sector, the Black Box has a forensic skill to detect it, reconstruct it, and attribute it.</p>
+    <p style="margin:0">The goal is a <b style="color:var(--limeSoft)">single, comprehensive AI-agent forensics tool</b> — a unique and increasingly needed security capability as organizations hand real authority to autonomous agents across every sector.</p>
   </div>
 
   <div class="foot">AI Agent Forensics Blackbox · case study: The Insider &amp; the Poisoned Agent · lab simulation, fictional entities, canary values · all times UTC.</div>
