@@ -581,13 +581,13 @@ const PROJECTS = [
   media:[['homelab-login.mp4','Animated Zajel login'],['homelab-wazuh-alerts.png','Credential-stuffing alert firing in Wazuh'],['cti-misp-alert.png','MISP event imported into TheHive'],['cti-thehive-case.png','TheHive case: Evilnum spear-phishing'],['cti-cortex.png','Observables enriched by Cortex analyzers']]},
 
  {id:'blackbox', icon:'shield', cats:['AI','DFIR'],
-  title:'AI Agent Forensic Black Box', sub:'The Insider & the Poisoned Agent · Hermes AI-agent forensics (xOx crypto)',
+  title:'AI Agent Forensic Black Box', sub:'Forensics for AI-agent actions · demonstrated on the xOx crypto "Insider & the Poisoned Agent" case',
   badge:'AI-agent forensics',
-  problem:'When a shared AI agent is abused by an insider, its own logs can\'t prove whether the agent malfunctioned or a human weaponised it.',
-  built:'A full lab where a crypto firm\'s shared wallet-ops agent is poisoned by an insider\'s malicious dependency, then a clean DFIR agent reconstructs the incident and attributes it to the human behind it.',
-  tech:'Recovered three memory states, traced the redirected 60-tETH sweep, and separated the acting account from the shared-gateway owner — account attribution High, intent Medium.',
-  biz:'A repeatable method for investigating and attributing AI-agent incidents, mapped to OWASP Agentic/LLM Top 10 and MITRE ATLAS/ATT&CK.',
-  metrics:[['2','agents: victim + dfir'],['18','custom DFIR skills'],['60','tETH redirected']],
+  problem:'Organisations are handing real authority to AI agents, and those agents are increasingly being attacked — yet when one takes a harmful action there is no forensic way to reconstruct what it did, why, or whether a human directed it.',
+  built:'A reusable AI-agent forensics capability that investigates an agent from a read-only copy of its memory, skills, logs and tool calls. Demonstrated end-to-end on a crypto wallet-ops scenario — an insider poisons a shared agent to redirect funds — but built to apply to AI agents in any sector.',
+  tech:'In the worked case it recovered three memory states, traced the redirected sweep, and separated the acting account from the shared-gateway owner (attribution High); the same method generalises to any agent incident.',
+  biz:'Gives any organisation running AI agents an audit trail to investigate, attribute and learn from agent incidents — mapped to OWASP Agentic/LLM Top 10 and MITRE ATLAS/ATT&CK.',
+  metrics:[['18','custom DFIR skills'],['2','agents: victim + investigator'],['Any','sector · any agent']],
   stack:['Hermes (Nous Research)','Prompt injection → memory poisoning','auditd · Sysmon','SHA-256 chain of custody','OWASP ASI/LLM','MITRE ATLAS/ATT&CK'],
   diagram:'blackbox',
   links:[['Live investigator demo','https://bctala.github.io/black-box/console.html'],['Attack-chain write-up','https://bctala.github.io/black-box/report.html']],
@@ -704,9 +704,7 @@ const TOOLKIT = [
  ['Malware · static',['Detect It Easy','PEStudio','PE-bear','PEiD','Dependency Walker','Resource Hacker','Sysinternals Strings','FLOSS','Sigcheck','HxD','UPX']],
  ['Malware · reversing',['IDA Pro','Ghidra','Relyze','WinDbg']],
  ['Malware · dynamic',['Procmon','Process Explorer','System Informer','Regshot','Autoruns','FakeNet-NG','ProcDOT','ANY.RUN']],
- ['Reputation & sandbox',['VirusTotal','MalwareBazaar','Hybrid Analysis']],
- ['Analysis lab',['FLARE-VM','REMnux','VirtualBox']],
- ['Web & Drones',['Burp Suite','WebGoat','AirData','iMazing']]
+ ['Reputation & sandbox',['VirusTotal','MalwareBazaar','Hybrid Analysis']], ['Web & Drones',['Burp Suite','WebGoat','AirData','iMazing']]
 ];
 
 /* ============ DIAGRAMS ============ */
